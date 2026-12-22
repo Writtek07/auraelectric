@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Aura Electro Innovation</title>
+<meta name="claude:search" content="Single-page website for Aura Electro Innovation, a consultancy and manufacturer. Scrolling tells a 3D story in navy and silver: a giant circuit-board letter A stands over a running production line, paperwork is absorbed by it, an electronics plant assembles itself, a product comes apart and goes back together, and a container is loaded. Visitors use a paperwork-hours calculator, pick a plant type, and fill in an enquiry form. Landing page, scrollytelling site.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="AI for factory work, electronics plant setup, and contract manufacturing of electronic and solar products.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800&display=swap">
+<style>
+/* Brand sheet: navy #003366, silver-gray #A7A9AC, light paper, Montserrat. Two colours only. */
+:root{color-scheme:light;--navy:#003366;--silver:#a7a9ac;--paper:#e6e7e7;--white:#fff;--soft:#4b5563}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:0}
+body{margin:0;background:var(--paper);color:var(--navy);font:500 17px/1.6 Montserrat,"Avenir Next",Arial,sans-serif;overflow-x:clip}
+h1,h2{margin:0;font-weight:700;line-height:1.08;letter-spacing:-.022em;text-wrap:balance}
+h1{font-size:clamp(36px,min(5.5vw,8.6vh),88px);line-height:1.02;font-weight:800;letter-spacing:-.032em}h2{font-size:clamp(29px,4.1vw,64px);line-height:1.05;letter-spacing:-.028em}
+p{margin:0;max-width:52ch}ul{margin:0;padding:0;list-style:none}a{color:inherit}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:3px solid currentColor;outline-offset:3px}
+.btn{display:inline-flex;align-items:center;min-height:50px;padding:10px 24px;border:2px solid var(--navy);background:var(--navy);color:#fff;font-weight:700;font-size:16px;text-decoration:none;cursor:pointer;border-radius:4px}
+.btn:hover{background:#00254b}.btn.line{background:none;color:inherit;border-color:currentColor}.btn.line:hover{background:rgba(167,169,172,.25)}
+.dark .btn:not(.line){background:#fff;border-color:#fff;color:var(--navy)}.dark .btn:not(.line):hover{background:#dfe3e8}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<!-- Logo artwork. The 3D board is built from these same points, so edit the mark once, here. -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="mark" viewBox="0 50 1540 1560">
+    <g id="rings" fill="none" stroke="#a7a9ac" stroke-width="13">
+      <circle cx="770" cy="830" r="690" stroke-width="24"/><circle cx="770" cy="830" r="515" stroke-width="18"/>
+      <circle cx="770" cy="590" r="505"/><circle cx="978" cy="710" r="505"/><circle cx="978" cy="950" r="505"/>
+      <circle cx="770" cy="1070" r="505"/><circle cx="562" cy="950" r="505"/><circle cx="562" cy="710" r="505"/>
+    </g>
+    <path id="m-base" fill="#036" fill-rule="evenodd" d="M770 55L32 1493L437 1493L557 1253L983 1253L1103 1493L1508 1493ZM770 790L862 965L678 965Z"/>
+    <path id="m-frame" fill="#a7a9ac" fill-rule="evenodd" d="M770 118L78 1470L422 1470L540 1230L1000 1230L1118 1470L1462 1470ZM770 225L1392 1423L1145 1423L1022 1190L518 1190L395 1423L148 1423Z"/>
+    <path id="m-tri" fill="#a7a9ac" fill-rule="evenodd" d="M770 655L965 1030L575 1030ZM770 730L903 990L637 990Z"/>
+    <path id="m-gap" fill="#036" d="M764 988L824 988L800 1032L722 1032ZM692 1232L758 1232L806 1188L728 1188Z"/>
+    <path id="m-slash" fill="#a7a9ac" d="M822 992L880 1030L838 1030L690 1230L655 1190L800 1008Z"/>
+    <g id="traces" fill="none" stroke="#a7a9ac" stroke-width="15" stroke-linejoin="round">
+      <polyline points="770,225 770,655"/>
+      <polyline points="735,385 695,455 718,515 718,625 640,770"/><polyline points="805,385 845,455 822,515 822,625 900,770"/>
+      <polyline points="655,538 665,620 580,780 605,850 520,1025 405,1025 355,1137"/><polyline points="885,538 875,620 960,780 935,850 1020,1025 1135,1025 1185,1137"/>
+      <polyline points="610,620 528,792 548,855 495,962 385,962"/><polyline points="930,620 1012,792 992,855 1045,962 1155,962"/>
+      <polyline points="605,1082 445,1082 355,1268"/><polyline points="870,1082 1095,1082 1185,1268"/>
+      <polyline points="385,1200 318,1200 242,1357"/><polyline points="1155,1200 1222,1200 1298,1357"/>
+      <polyline points="705,1030 632,1138 483,1138 361,1357"/><polyline points="810,1188 850,1138 1057,1138 1180,1357"/>
+    </g>
+    <g id="vias" fill="#036" stroke="#a7a9ac" stroke-width="13">
+      <circle cx="770" cy="460" r="24" fill="#a7a9ac"/><circle cx="655" cy="538" r="20"/><circle cx="885" cy="538" r="20"/><circle cx="610" cy="620" r="13"/><circle cx="930" cy="620" r="13"/><circle cx="640" cy="770" r="11"/><circle cx="900" cy="770" r="11"/><circle cx="477" cy="880" r="14"/><circle cx="1063" cy="880" r="14"/><circle cx="355" cy="1137" r="14"/><circle cx="1185" cy="1137" r="14"/><circle cx="605" cy="1082" r="16"/><circle cx="870" cy="1082" r="18"/><circle cx="242" cy="1357" r="24"/><circle cx="361" cy="1357" r="24"/><circle cx="1180" cy="1357" r="24"/><circle cx="1298" cy="1357" r="24"/>
+    </g>
+  </symbol>
+</svg>
+
+<style>
+header{position:fixed;inset:0 0 auto;z-index:5;height:68px;background:rgba(255,255,255,.996);display:flex;align-items:center;gap:28px;padding:0 max(3vw,16px);border-bottom:1px solid #d3d5d7}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--navy);margin-right:auto}
+.logo>svg:first-child{width:46px;height:46px;flex:none}.logo .word{width:132px;height:38px}
+header nav{display:flex;gap:26px}header nav a{text-decoration:none;font-weight:600;font-size:15px;padding:12px 0}header nav a:hover{text-decoration:underline;text-underline-offset:6px}
+header .btn{min-height:44px;padding:8px 18px;font-size:15px;white-space:nowrap}
+@media(max-width:920px){header nav{display:none}}
+@media(max-width:380px){.logo .word{width:104px}}
+.skip{position:fixed;left:16px;top:-80px;z-index:9;background:#fff;padding:12px}.skip:focus{top:12px}
+
+#stage{position:fixed;inset:0;width:100%;height:100vh;height:100lvh;z-index:1;pointer-events:none;display:block}
+#labels{position:fixed;inset:0;z-index:2;pointer-events:none;overflow:hidden}
+#labels div{position:absolute;left:0;top:0;font-size:14px;font-weight:600;line-height:1.3;opacity:0;width:max-content;max-width:190px;will-change:transform}
+#labels .st{background:#fff;color:var(--navy);padding:5px 10px;border-radius:3px;border:1px solid var(--silver)}
+#labels .co{color:#fff;border-left:2px solid var(--silver);padding-left:12px}#labels .co b{display:block;font-size:16px}
+#labels .co{max-width:158px}#labels .co span{color:#c9ced4;font-weight:500}
+
+.step{position:relative;height:185vh;height:185svh}
+/* Section colour is its own layer, cut on the slope of the A, sliding up behind the 3D canvas */
+.step::before{content:"";position:absolute;inset:calc(var(--cut)*-1) 0 0;background:var(--art),var(--bg);background-size:var(--artsize,900px);background-attachment:scroll;clip-path:polygon(0 var(--cut),100% 0,100% 100%,0 100%)}
+.step{--cut:9vw}#top{--cut:0px}
+.step.end{height:auto;min-height:100vh;min-height:100svh}
+.paper,.white{--artsize:min(1300px,130vw);--art:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 900 900'%3E%3Cg fill='none' stroke='%23d3d6d8' stroke-width='1.6'%3E%3Ccircle cx='450' cy='330' r='200'/%3E%3Ccircle cx='554' cy='390' r='200'/%3E%3Ccircle cx='554' cy='510' r='200'/%3E%3Ccircle cx='450' cy='570' r='200'/%3E%3Ccircle cx='346' cy='510' r='200'/%3E%3Ccircle cx='346' cy='390' r='200'/%3E%3Ccircle cx='450' cy='450' r='275' stroke-width='3'/%3E%3C/g%3E%3C/svg%3E")}
+.paper{--bg:var(--paper)}.white{--bg:#fff}
+.dark{--bg:var(--navy);color:#fff;--artsize:720px 600px;--art:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='720' height='600'%3E%3Cg fill='none' stroke='%23124880' stroke-width='3'%3E%3Cpath d='M0 90h140l60 60v120l50 50h170M370 0v110l-10 60v90M560 600V470l-70-70V250l60-60h60M0 420h90l70 70h150l60 60v50M720 420H610l-50-40M720 90h-60l-40 40v40M560 0v60l40 40'/%3E%3Cg fill='%23003366'%3E%3Ccircle cx='420' cy='320' r='9'/%3E%3Ccircle cx='360' cy='260' r='9'/%3E%3Ccircle cx='560' cy='380' r='9'/%3E%3Ccircle cx='600' cy='100' r='9'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E")}
+.dark::after{content:"";position:absolute;inset:0;background:radial-gradient(60vw 75vh at var(--gx,28%) 42%,rgba(92,146,200,.5),rgba(92,146,200,0) 70%),linear-gradient(rgba(0,20,45,0) 60%,rgba(0,20,45,.55));pointer-events:none}
+.dark:not(.right){--gx:72%}#contact{--gx:26%}
+.ghost{position:absolute;inset:0;overflow:clip;pointer-events:none}.ghost div{position:sticky;top:0;height:100vh;height:100svh;display:flex;align-items:flex-end}
+.ghost span{font-weight:800;font-size:23vw;line-height:.95;letter-spacing:-.05em;white-space:nowrap;color:#d5d8da;will-change:transform;padding-bottom:2vh}.white .ghost span{color:#eceeef}.dark .ghost span{color:#1b5189;opacity:.62}
+/* Text arrives when its section does. Without script, or with reduced motion, it is simply there. */
+.js .w{display:inline-block;overflow:clip;overflow-clip-margin:0;padding:.06em .04em .16em 0;margin:-.06em -.04em -.16em 0;vertical-align:top}
+.js .w i{display:inline-block;font-style:normal;transform:translateY(118%) rotate(7deg);transform-origin:0 100%}
+.js .in .w i{transform:none;transition:transform .85s cubic-bezier(.16,1,.3,1) calc(var(--n)*65ms)}
+.js .r{opacity:0;transform:translateY(34px)}.js .in .r{opacity:1;transform:none;transition:opacity .6s calc(var(--d)*1ms),transform .8s cubic-bezier(.16,1,.3,1) calc(var(--d)*1ms)}
+.js .points li{border-top-color:transparent!important;position:relative}.js .points li::before{content:"";position:absolute;left:0;right:0;top:-1px;height:1px;background:var(--silver);transform:scaleX(0);transform-origin:0 0}
+.js .in .points li::before{transform:none;transition:transform .9s cubic-bezier(.16,1,.3,1) calc(var(--d)*1ms)}
+.doors{position:absolute;left:0;right:0;bottom:0;width:100vw;margin-left:calc(50% - 50vw);display:grid;grid-template-columns:repeat(4,minmax(0,1fr));padding:0 max(6vw,16px);background:rgba(0,30,62,.9);z-index:3}
+.doors a{display:block;padding:17px 18px 19px 0;text-decoration:none;font-size:14.5px;line-height:1.4;color:#c9d3de;position:relative}.doors b{display:block;color:#fff;font-size:17px}
+.doors a::before{content:"";position:absolute;left:0;right:18px;top:0;height:3px;background:var(--silver)}.doors a::after{content:"";position:absolute;left:0;right:18px;top:0;height:3px;background:#fff;transform:scaleX(0);transform-origin:0 0;transition:transform .35s}.doors a:hover::after,.doors a:focus-visible::after{transform:none}
+#top .hold{max-width:none;padding-inline:max(6vw,calc(50vw - 780px + 6vw));padding-bottom:130px}#top .copy{width:min(47%,760px)}#top p{font-size:clamp(17px,1.35vw,21px);max-width:40ch}
+@media(max-width:860px){.step{--cut:0px}.doors{display:none}#top .hold{padding:76px 0 0}#top .copy{width:100%}.ghost span{font-size:42vw;padding-bottom:0}.ghost div{align-items:flex-start;padding-top:80px}#top .copy,.dark .copy{background:linear-gradient(rgba(0,42,87,0),#003366 40px)}}
+.hold{position:sticky;top:0;min-height:100vh;min-height:100svh;display:flex;align-items:center;padding:92px max(6vw,16px) 40px;z-index:2;max-width:1560px;margin:auto}
+.copy{width:min(42%,600px);display:grid;gap:22px;position:relative;z-index:2}
+.right .hold{justify-content:flex-end}.right .copy{margin-right:28px}
+.copy .acts{display:flex;flex-wrap:wrap;gap:12px;margin-top:6px}
+.points{display:grid;gap:0}.points li{padding:11px 0;border-top:1px solid var(--silver);line-height:1.45}
+.points b{font-weight:700}
+.dark p,.dark .points li{color:#e3e8ee}.dark .points b{color:#fff}.dark .points li{border-color:#406690}
+small{font-size:14px;line-height:1.5;display:block;opacity:.86}
+@media(max-width:860px){
+ body{font-size:16px}
+ .hold{align-items:flex-end;padding:76px 0 0}
+ .right .hold{justify-content:flex-start}
+ .copy,.right .copy{width:100%;margin:0;padding:18px 20px 24px;gap:13px;background:var(--bg)}
+ .points li{padding:7px 0;font-size:15px;line-height:1.4}
+ .copy .btn{min-height:46px;padding:8px 16px;font-size:15px}
+ #labels .co span{display:none}#labels .co b{font-size:13px}#labels .st{display:none}
+}
+@media(max-height:800px) and (min-width:861px){h1{font-size:clamp(36px,min(5vw,8.6vh),68px)}h2{font-size:clamp(26px,3.3vw,46px)}#res{font-size:clamp(38px,5.6vw,78px)}.hold{padding-top:80px;padding-bottom:12px}#top .hold{padding-bottom:104px}.doors a{padding-block:12px}.copy{gap:13px;font-size:15.5px;line-height:1.5}.points li{padding:7px 0}.copy .btn{min-height:46px}#contact .hold{padding-block:84px 20px}form{padding:20px 26px!important;gap:12px!important}.f textarea{min-height:76px!important}}
+#rail{position:fixed;right:22px;top:50%;transform:translateY(-50%);z-index:4;display:grid;gap:30px}
+#rail::before{content:"";position:absolute;left:50%;top:10px;bottom:10px;width:2px;margin-left:-1px;background:var(--silver)}
+#rail::after{content:"";position:absolute;left:50%;top:10px;width:4px;margin-left:-2px;height:calc((100% - 20px)*var(--p,0));background:#6f8cab}
+#rail a{position:relative;z-index:1;width:24px;height:24px;display:grid;place-items:center}
+#rail a::before{content:"";width:14px;height:14px;border-radius:50%;border:3px solid #7d8893;background:#fff}
+#rail a.on::before{background:var(--navy);border-color:#fff;width:20px;height:20px;box-shadow:0 0 0 2px #7d8893}
+#rail span{position:absolute;right:32px;white-space:nowrap;font-size:14px;font-weight:600;background:#fff;color:var(--navy);padding:4px 10px;border-radius:3px;opacity:0;pointer-events:none}
+#rail a:hover span,#rail a:focus-visible span{opacity:1}
+@media(max-width:1000px){#rail{display:none}}
+</style>
+
+<a class="skip" href="#contact">Skip to the enquiry form</a>
+<header>
+  <a class="logo" href="#top" aria-label="Aura Electro Innovation, back to top"><svg aria-hidden="true"><use href="#mark"/></svg>
+    <svg class="word" viewBox="0 0 400 124" aria-hidden="true"><text x="0" y="78" font-family="Montserrat,Arial" font-weight="700" font-size="106" fill="#036" textLength="400" lengthAdjust="spacingAndGlyphs">AURA</text><text x="3" y="120" font-family="Montserrat,Arial" font-weight="700" font-size="33" fill="#7f8285" textLength="394" lengthAdjust="spacingAndGlyphs">ELECTRO INNOVATION</text></svg></a>
+  <nav aria-label="Main"><a href="#ai">AI for factories</a><a href="#plant">Plant setup</a><a href="#make">Manufacturing</a><a href="#export">Export</a></nav>
+  <a class="btn" href="#contact">Contact us</a>
+</header>
+
+<canvas id="stage" aria-hidden="true"></canvas>
+<div id="labels" aria-hidden="true"></div>
+<nav id="rail" aria-label="Chapters"><a href="#top"><span>Start</span></a><a href="#ai"><span>AI for factories</span></a><a href="#plant"><span>Plant setup</span></a><a href="#make"><span>Manufacturing</span></a><a href="#export"><span>Export</span></a><a href="#contact"><span>Contact</span></a></nav>
+
+<main>
+<section class="step dark hero" id="top"><div class="hold"><div class="copy">
+  <h1>Crores spent on machines. Reports still typed by hand.</h1>
+  <p>Aura brings AI into everyday factory work, sets up electronics plants, and manufactures electronic and solar products.</p>
+  <div class="acts"><a class="btn" href="#contact">Discuss your factory</a><a class="btn line" href="#ai">See how it works</a></div>
+</div>
+<ul class="doors"><li><a href="#ai"><b>AI consultation</b>Take repetitive work off your team</a></li><li><a href="#plant"><b>Plant setup</b>From floor plan to running line</a></li><li><a href="#make"><b>Contract manufacturing</b>Your product, made by us</a></li><li><a href="#export"><b>Electronics and solar</b>Made by Aura, ready to export</a></li></ul>
+</div></section>
+
+<section class="step paper right" id="ai"><div class="ghost" aria-hidden="true"><div><span>Copy. Paste. Repeat.</span></div></div><div class="hold"><div class="copy">
+  <h2>Every shift ends with someone copying numbers.</h2>
+  <p>From the line sheet into Excel. From Excel into the ERP. From the ERP into a WhatsApp message for the owner. Next shift, the same again.</p>
+  <p>Good people are doing a bot’s job, and the report still arrives a day late.</p>
+</div></div></section>
+
+<style>
+.calc{display:grid;gap:14px}.calc label{display:flex;justify-content:space-between;font-weight:600;gap:12px}
+.calc output{font-weight:700}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:44px;background:none;margin:0;cursor:pointer;display:block}
+input[type=range]::-webkit-slider-runnable-track{height:6px;background:var(--silver);border-radius:3px}
+input[type=range]::-moz-range-track{height:6px;background:var(--silver);border-radius:3px}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:28px;height:28px;margin-top:-11px;border-radius:50%;background:var(--navy);border:6px solid #fff;box-shadow:0 0 0 2px var(--navy)}
+input[type=range]::-moz-range-thumb{width:18px;height:18px;border-radius:50%;background:var(--navy);border:6px solid #fff;box-shadow:0 0 0 2px var(--navy)}
+#res{font-size:clamp(38px,7vw,108px);font-weight:800;line-height:1;letter-spacing:-.03em;font-variant-numeric:tabular-nums;display:block}
+@media(max-width:860px){#res{font-size:40px}.calc{gap:2px}input[type=range]{height:40px}}
+</style>
+<section class="step paper"><div class="hold"><div class="copy">
+  <h2>How much of your month goes into it?</h2>
+  <div class="calc">
+    <div><label for="ppl"><span>People who fill sheets or reports</span><output id="pplo" for="ppl">8</output></label><input type="range" id="ppl" min="1" max="20" value="8"></div>
+    <div><label for="hrs"><span>Hours each, per day</span><output id="hrso" for="hrs">2</output></label><input type="range" id="hrs" min="0.5" max="4" step="0.5" value="2"></div>
+  </div>
+  <div aria-live="polite"><strong id="res">416 hours</strong><p id="res2" style="margin-top:8px">a month. That is 2 people doing nothing but copying.</p></div>
+  <div class="acts"><a class="btn" href="#contact" data-want="ai" data-calc>Ask how much AI can take over</a></div>
+  <small>Based on 26 working days and 8-hour shifts. Each sheet in the pile is 2 hours.</small>
+</div></div></section>
+
+<section class="step dark right"><div class="ghost" aria-hidden="true"><div><span>Read. Match. Fill.</span></div></div><div class="hold"><div class="copy">
+  <h2>Hand the copying to AI.</h2>
+  <ul class="points">
+    <li><b>Reads</b> registers, challans, invoices and photos of handwritten sheets.</li>
+    <li><b>Fills</b> your ERP, Tally or Excel, and flags entries that look wrong.</li>
+    <li><b>Matches</b> purchase orders, goods receipts and bills.</li>
+    <li><b>Follows up</b> on pending entries and approvals.</li>
+  </ul>
+  <p>We walk your floor, list the repetitive tasks, and automate one first. You see the hours saved before you decide on the next.</p>
+</div></div></section>
+
+<section class="step dark"><div class="hold"><div class="copy">
+  <h2>The report is ready before you ask for it.</h2>
+  <p>Production, rejection, downtime and stock on one screen, from the same data your team already records.</p>
+  <ul class="points">
+    <li>A shift summary on your phone when the shift closes.</li>
+    <li>An alert when a line stops or rejection climbs.</li>
+    <li>Ask “why was line 2 short yesterday?” and get an answer in Hindi or English.</li>
+  </ul>
+  <div class="acts"><a class="btn" href="#contact" data-want="ai">Plan AI for my factory</a></div>
+</div></div></section>
+
+<section class="step dark right" id="plant"><div class="ghost" aria-hidden="true"><div><span>Plan before you pay.</span></div></div><div class="hold"><div class="copy">
+  <h2>Starting an electronics plant? Build it on paper first.</h2>
+  <p>Mistakes are cheap on a drawing and expensive on a finished floor. Before you order a single machine, we work out:</p>
+  <ul class="points">
+    <li><b>What you will make</b>, and how many a day.</li>
+    <li><b>The floor</b>: material flow, power, air, and static-safe areas.</li>
+    <li><b>The money</b>: machines, people and running cost.</li>
+  </ul>
+</div></div></section>
+
+<style>
+.chips{display:flex;flex-wrap:wrap;gap:8px;border:0;padding:0;margin:0}.chips legend{font-weight:600;padding:0 0 10px}
+.chips label{position:relative;cursor:pointer}.chips input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
+.chips span{display:flex;align-items:center;min-height:44px;padding:6px 15px;border:2px solid var(--silver);border-radius:4px;font-weight:600;font-size:15px;line-height:1.25}
+.chips input:checked+span{background:var(--navy);border-color:var(--navy);color:#fff}.chips input:focus-visible+span{outline:3px solid var(--navy);outline-offset:3px}
+.chips label:hover span{border-color:var(--navy)}
+#stations{display:none;font-size:15px;font-weight:600}@media(max-width:860px){#stations{display:block}.chips legend{padding-bottom:6px}.chips span{padding:4px 11px;font-size:14px}}
+</style>
+<section class="step white"><div class="hold"><div class="copy">
+  <h2>The right machines, from the right vendors.</h2>
+  <p>We write the specification, compare quotations on equal terms, and stand with you at the machine trial.</p>
+  <fieldset class="chips" id="lines"><legend>What do you want to make?</legend>
+    <label><input type="radio" name="line" id="l0" value="0" checked><span>PCB assemblies</span></label>
+    <label><input type="radio" name="line" id="l1" value="1"><span>LED lights</span></label>
+    <label><input type="radio" name="line" id="l2" value="2"><span>Solar modules</span></label>
+    <label><input type="radio" name="line" id="l3" value="3"><span>Inverters, chargers</span></label>
+  </fieldset>
+  <p id="stations" aria-live="polite"></p>
+  <small>A typical line for each product. Yours is sized to your volume and budget.</small>
+</div></div></section>
+
+<section class="step white right"><div class="ghost" aria-hidden="true"><div><span>Line running.</span></div></div><div class="hold"><div class="copy">
+  <h2>Then it runs without you standing on the floor.</h2>
+  <p>Machines are the easy part. We put the system around them:</p>
+  <ul class="points">
+    <li><b>Work instructions</b> at every station, so quality does not depend on one person.</li>
+    <li><b>Checks</b> on incoming parts, in process, and before dispatch.</li>
+    <li><b>Traceability</b> from component reel to finished carton.</li>
+    <li><b>A daily review</b> with the numbers that matter.</li>
+  </ul>
+  <div class="acts"><a class="btn" href="#contact" data-want="plant">Plan my plant</a></div>
+</div></div></section>
+
+<section class="step paper" id="make"><div class="ghost" aria-hidden="true"><div><span>Your brand. Our factory.</span></div></div><div class="hold"><div class="copy">
+  <h2>Want it made for you? We are the factory.</h2>
+  <p>Outsource your electronic product to us and sell it under your own brand.</p>
+  <ul class="points">
+    <li><b>Have a design?</b> We assemble the board, build the unit, test it and pack it.</li>
+    <li><b>Have an idea?</b> We design the circuit, board and enclosure too.</li>
+    <li><b>Have only a sample?</b> Keep scrolling.</li>
+  </ul>
+</div></div></section>
+
+<section class="step dark right"><div class="ghost" aria-hidden="true"><div><span>Open. Measure. Redraw.</span></div></div><div class="hold"><div class="copy">
+  <h2>Give us the product. We will work out the drawing.</h2>
+  <p>Reverse engineering for a part that is discontinued, a product whose files are lost, or a unit that costs too much to import.</p>
+  <p>You get a complete file set you can manufacture from: schematic, board layout, parts list and enclosure model.</p>
+  <small>We take on products you own or have the right to reproduce.</small>
+</div></div></section>
+
+<section class="step paper"><div class="ghost" aria-hidden="true"><div><span>Sample. Pilot. Batch.</span></div></div><div class="hold"><div class="copy">
+  <h2>One approved sample. Then the batch.</h2>
+  <ul class="points">
+    <li><b>Sample</b> built and tested. Nothing moves until you approve it.</li>
+    <li><b>Pilot lot</b> to prove the process and catch surprises.</li>
+    <li><b>Production</b> to the approved sample, with test records.</li>
+  </ul>
+  <div class="acts"><a class="btn" href="#contact" data-want="make">Get my product made</a></div>
+</div></div></section>
+
+<section class="step paper right" id="export"><div class="ghost" aria-hidden="true"><div><span>Packed. Sealed. Shipped.</span></div></div><div class="hold"><div class="copy">
+  <h2>Our own electronics and solar products, packed for export.</h2>
+  <p>We manufacture under the Aura name for importers, distributors and project companies.</p>
+  <ul class="points">
+    <li><b>Solar</b>: charge controllers, inverters, street-light drivers.</li>
+    <li><b>Electronics</b>: power supplies, LED drivers, control boards.</li>
+    <li><b>Shipping</b>: export packing and documents, by sea or air.</li>
+  </ul>
+  <div class="acts"><a class="btn" href="#contact" data-want="export">Ask for export pricing</a></div>
+</div></div></section>
+
+<style>
+#contact .hold{position:relative;align-items:center;justify-content:space-between;gap:5vw;padding-block:110px 70px}
+#contact .copy{width:min(38%,460px);align-self:flex-end}
+form,#done{position:relative;z-index:2;background:#fff;color:var(--navy);padding:clamp(20px,2.6vw,38px);width:min(54%,640px);border-radius:6px;display:grid;gap:18px}
+#contact form+#done{display:none}#contact.sent form{display:none}#contact.sent #done{display:grid}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px 16px}
+.f{display:grid;gap:6px;align-content:start}.f label{font-weight:600;font-size:15px}
+.f input,.f textarea{width:100%;min-height:50px;padding:11px 13px;border:2px solid #8d949b;border-radius:4px;background:#fff;font-size:16px;font-weight:500}
+.f textarea{min-height:104px;resize:vertical;line-height:1.5}.f input:focus,.f textarea:focus{border-color:var(--navy);outline:2px solid var(--navy);outline-offset:0}
+.err{font-size:14px;font-weight:600;display:none}.bad .err{display:block}.bad input{border-color:var(--navy);border-width:3px;background:#eef1f4}.err::before{content:"";display:inline-block;width:9px;height:9px;background:var(--navy);transform:rotate(45deg);margin-right:9px}
+#contact .btn,#done .btn{background:var(--navy);color:#fff;border-color:var(--navy)}#done .btn.line{background:none;color:var(--navy)}
+#contact form .btn{width:100%;justify-content:center;min-height:56px}#contact form .btn:hover{background:#00254b}
+#done pre{font:500 15px/1.55 Montserrat,Arial,sans-serif;white-space:pre-wrap;overflow-wrap:anywhere;background:var(--paper);padding:16px;margin:0;border-radius:4px}
+#done h2{font-size:28px}#done .acts{display:flex;flex-wrap:wrap;gap:10px}#done p{color:inherit}
+@media(max-width:860px){#contact .hold{flex-direction:column;align-items:stretch;padding:42vh 16px 40px;gap:20px}#contact .copy{width:100%;padding:0;background:none;align-self:auto}form,#done{width:100%}}
+@media(max-width:480px){.two{grid-template-columns:minmax(0,1fr)}}
+footer{position:relative;z-index:3;background:#fff;padding:36px max(6vw,16px);display:flex;flex-wrap:wrap;gap:22px 40px;align-items:center;font-size:15px}
+footer nav{display:flex;flex-wrap:wrap;gap:6px 24px}footer a:not(.logo){font-weight:600;padding:8px 0}
+</style>
+<section class="step end dark" id="contact"><div class="hold"><div class="copy">
+  <h2>Tell us what is slowing your factory down.</h2>
+  <p>One task, one machine or one sample is enough to start. We reply with questions, not a brochure.</p>
+</div>
+<form id="enq" novalidate>
+  <fieldset class="chips" id="want"><legend>What do you need?</legend>
+    <label><input type="checkbox" id="w-ai" name="want" value="AI in my factory"><span>AI in my factory</span></label>
+    <label><input type="checkbox" id="w-plant" name="want" value="Set up a plant"><span>Set up a plant</span></label>
+    <label><input type="checkbox" id="w-make" name="want" value="Get a product made"><span>Get a product made</span></label>
+    <label><input type="checkbox" id="w-export" name="want" value="Buy or import products"><span>Buy or import products</span></label>
+  </fieldset>
+  <div class="two">
+    <div class="f"><label for="name">Your name</label><input id="name" name="name" autocomplete="name"><span class="err" id="name-e">Enter your name.</span></div>
+    <div class="f"><label for="company">Company</label><input id="company" name="company" autocomplete="organization"></div>
+    <div class="f"><label for="phone">Phone or WhatsApp</label><input id="phone" name="phone" type="tel" autocomplete="tel"><span class="err" id="phone-e">Enter a phone number or an email.</span></div>
+    <div class="f"><label for="email">Email</label><input id="email" name="email" type="email" autocomplete="email"><span class="err" id="email-e">Check the email address.</span></div>
+  </div>
+  <div class="f"><label for="msg">What would you like to fix, build or buy?</label><textarea id="msg" name="msg" placeholder="For example: three people enter production data into Excel every evening."></textarea></div>
+  <button class="btn" id="send" type="submit">Send enquiry</button>
+</form>
+<div id="done" tabindex="-1" role="status"><h2 id="dh"></h2><p id="dp"></p><pre id="dt"></pre><div class="acts" id="da"><a class="btn" id="mail" href="#contact">Open in email</a><button class="btn line" id="copy" type="button">Copy enquiry</button></div><div class="acts"><button class="btn line" id="again" type="button">Edit enquiry</button></div></div>
+</div></section>
+</main>
+
+<footer>
+  <a class="logo" href="#top" aria-label="Back to top"><svg aria-hidden="true"><use href="#mark"/></svg><strong>Aura Electro Innovation</strong></a>
+  <nav aria-label="Footer"><a href="#ai">AI for factories</a><a href="#plant">Plant setup</a><a href="#make">Manufacturing</a><a href="#export">Export</a></nav>
+  <a href="mailto:info@auraelectro.com">info@auraelectro.com</a>
+</footer>
+
+<script>
+/* ---------- Settings: change these two lines before going live ---------- */
+const EMAIL = 'info@auraelectro.com';
+const FORM_ENDPOINT = '';   // a URL that accepts a JSON POST, e.g. your Rails /enquiries route
+
+/* ---------- Words and lists arriving with the scroll ---------- */
+if (!matchMedia('(prefers-reduced-motion:reduce)').matches) {
+  const secs = [...document.querySelectorAll('.step')], ghosts = secs.map(s => s.querySelector('.ghost span'));
+  secs.forEach(s => {
+    const h = s.querySelector('h1,h2'), ws = h.textContent.trim().split(/\s+/);
+    h.setAttribute('aria-label', h.textContent.trim());
+    h.replaceChildren(...ws.flatMap((w,n) => { const o = document.createElement('span'), i = document.createElement('i'); o.className = 'w'; i.style.setProperty('--n', n); i.textContent = w; o.append(i); return n ? [' ', o] : [o]; }));
+    [...s.querySelectorAll('.copy > :not(h1):not(h2):not(.points), .points li, #enq, .doors')].forEach((e,n) => { e.classList.add('r'); e.style.setProperty('--d', 260 + ws.length*45 + n*110); });
+    s.addEventListener('focusin', () => s.classList.add('in'));
+  });
+  document.documentElement.classList.add('js');
+  let queued = false;
+  const look = () => { queued = false; const H = innerHeight;
+    secs.forEach((s,n) => { const r = s.getBoundingClientRect();
+      if (r.top < H*.5 && r.bottom > H*.45) s.classList.add('in');
+      else if (r.top > H*.98 || r.bottom < 0) s.classList.remove('in');
+      if (ghosts[n] && r.top < H && r.bottom > 0) { const q = (H-r.top)/(r.height+H); ghosts[n].style.transform = `translateX(${(45 - q*175).toFixed(2)}vw)`; } }); };
+  const ask = () => { if (!queued) { queued = true; requestAnimationFrame(look); } };
+  addEventListener('scroll', ask, {passive:true}); addEventListener('resize', ask); requestAnimationFrame(() => requestAnimationFrame(look));
+}
+
+/* ---------- Page behaviour that does not need 3D ---------- */
+const $ = id => document.getElementById(id);
+const LINES = [
+  ['Solder paste printer','Pick and place','Reflow oven','Optical inspection','Function test','Packing'],
+  ['Pick and place','Driver assembly','Reflow oven','Light test','Ageing rack','Packing'],
+  ['Cell stringer','Layup table','Laminator','Framing','Sun simulator','Packing'],
+  ['Pick and place','Wave soldering','Curing oven','Programming','Load test','Packing']];
+const state = {hours:416, line:0, bump:0};
+{
+  const calc = () => {
+    const p = +$('ppl').value, h = +$('hrs').value, t = Math.round(p*h*26), f = Math.round(t/208*10)/10;
+    state.hours = t;
+    $('pplo').textContent = p; $('hrso').textContent = h;
+    $('res').textContent = t.toLocaleString('en-IN') + ' hours';
+    $('res2').textContent = f < 1 ? 'a month spent copying numbers that already exist.' : `a month. That is ${f} ${f === 1 ? 'person' : 'people'} doing nothing but copying.`;
+  };
+  $('ppl').addEventListener('input', calc); $('hrs').addEventListener('input', calc); calc();
+
+  const line = v => { state.line = v; state.bump = performance.now(); $('stations').textContent = LINES[v].join(', ') + '.'; };
+  $('lines').addEventListener('change', e => line(+e.target.value)); line(0);
+
+  // Buttons along the story carry the visitor's interest into the form
+  document.querySelectorAll('[data-want]').forEach(a => a.addEventListener('click', () => {
+    const c = $('w-' + a.dataset.want); if (!c.checked) c.click();
+    if ('calc' in a.dataset && !$('msg').value) {
+      $('msg').value = `${$('ppl').value} people spend about ${$('hrs').value} hours a day each on sheets and reports, roughly ${state.hours} hours a month. How much of this can AI take over?`;
+      $('msg').dispatchEvent(new Event('input', {bubbles:true}));
+    }
+  }));
+  const smooth = !matchMedia('(prefers-reduced-motion:reduce)').matches;
+  document.querySelectorAll('a[href^="#"]').forEach(a => a.addEventListener('click', e => {
+    const s = a.getAttribute('href').length > 1 && $(a.getAttribute('href').slice(1));
+    if (!s || a.id === 'mail') return;
+    e.preventDefault(); s.scrollIntoView({behavior: smooth && Math.abs(s.getBoundingClientRect().top) < innerHeight*5 ? 'smooth' : 'auto'});
+    if (s.id === 'contact') setTimeout(() => $('name').focus({preventScroll:true}), 700);
+  }));
+
+  const bad = (id, on) => { $(id).parentNode.classList.toggle('bad', on); $(id).setAttribute('aria-invalid', on); on ? $(id).setAttribute('aria-describedby', id+'-e') : $(id).removeAttribute('aria-describedby'); return on; };
+  const finish = (h, p, text, ready) => {
+    $('dh').textContent = h; $('dp').textContent = p; $('dt').textContent = text;
+    $('da').style.display = ready ? '' : 'none';
+    $('mail').href = `mailto:${EMAIL}?subject=${encodeURIComponent('Website enquiry')}&body=${encodeURIComponent(text)}`;
+    $('contact').classList.add('sent'); $('done').focus();
+  };
+  $('enq').addEventListener('submit', async e => {
+    e.preventDefault();
+    const v = id => $(id).value.trim(), em = v('email');
+    const errs = [bad('name', !v('name')), bad('phone', !v('phone') && !em), bad('email', !!em && !/^\S+@\S+\.\S+$/.test(em))];
+    const first = ['name','phone','email'][errs.indexOf(true)];
+    if (first) return $(first).focus();
+    const want = [...document.querySelectorAll('[name=want]:checked')].map(x => x.value);
+    const data = {want, name:v('name'), company:v('company'), phone:v('phone'), email:em, message:v('msg')};
+    const text = [['Need', want.join(', ')],['Name',data.name],['Company',data.company],['Phone',data.phone],['Email',em],['Details',data.message]].filter(r => r[1]).map(r => r.join(': ')).join('\n');
+    if (FORM_ENDPOINT) {
+      $('send').disabled = true; $('send').textContent = 'Sending';
+      try {
+        const r = await fetch(FORM_ENDPOINT, {method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify(data)});
+        if (!r.ok) throw 0;
+        finish('Enquiry sent', 'We have your details and will get back to you.', text, false);
+      } catch { finish('The enquiry did not go through', `Email it to ${EMAIL} instead. Your text is below.`, text, true); }
+      $('send').disabled = false; $('send').textContent = 'Send enquiry';
+    } else finish('Your enquiry is ready to send', `Email it to ${EMAIL}, or copy the text below.`, text, true);
+  });
+  $('again').addEventListener('click', () => { $('contact').classList.remove('sent'); $('name').focus(); });
+  $('copy').addEventListener('click', async () => {
+    try { await navigator.clipboard.writeText($('dt').textContent); $('copy').textContent = 'Copied'; }
+    catch { getSelection().selectAllChildren($('dt')); $('copy').textContent = 'Selected. Press Ctrl or Cmd + C'; }
+    setTimeout(() => $('copy').textContent = 'Copy enquiry', 2500);
+  });
+}
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="scene.js"></script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>
