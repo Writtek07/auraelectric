@@ -199,17 +199,20 @@ const views = [
  {d:[-.6,.8,1],    l:[0,-.2,0],   w:12.6,h:9.2,s:1},     {d:[.75,.42,1], l:[0,1.15,.2],w:13.2,h:6.6,s:-1},
  {d:[.12,.06,1],   l:[0,0,0],     w:3.6,h:3.7,s:1}];
 views[12].s = -1;
+// nw: width to fit on phones, where angled scenes show wider than w
+Object.assign(views[5],{nw:14.5}); Object.assign(views[6],{nw:15}); Object.assign(views[7],{nw:15}); Object.assign(views[8],{nw:4.8}); Object.assign(views[10],{nw:17}); views.forEach(v => v.nw = v.nw || v.w);
 const steps = [...document.querySelectorAll('.step')]; let tops = [], room = [], W=1, H=1, narrow=false;
 const measure = () => { W = document.documentElement.clientWidth; H = canvas.clientHeight || innerHeight; narrow = W <= 860;
   tops = steps.map(s => s.offsetTop); tops.push(steps[steps.length-1].offsetTop + Math.max(1, steps[steps.length-1].offsetHeight));
   // on phones the subject lives in the space between the header and the text
-  room = steps.map((s,n) => { const c = s.querySelector('.copy'), b = n === 12 ? c.getBoundingClientRect().top - s.getBoundingClientRect().top : innerHeight - c.offsetHeight; return [72, Math.max(210, b)]; });
+  // copy's top inside its sticky .hold is where it sits on screen; immune to toolbar show/hide
+  room = steps.map(s => [72, Math.max(72 + Math.max(110, H*.2), s.querySelector('.copy').offsetTop - 6)]);
   renderer.setPixelRatio(Math.min(devicePixelRatio||1, narrow ? 1.5 : 1.75)); renderer.setSize(W,H,false); cam.aspect = W/H; };
 const goal = () => { const y = scrollY; let i = 0; while (i < 12 && y >= tops[i+1]) i++; return cl(i + (y-tops[i])/(tops[i+1]-tops[i]), 0, 12); };
 const mrg = (a,b,t) => { const o = {}; for (const k in a) o[k] = Array.isArray(a[k]) ? a[k].map((v,i)=>mix(v,b[k][i],t)) : mix(a[k],b[k],t); return o; };
 
 let T = 0, mx=0, my=0, cx=0, cy=0, spin=0, sv=0, drag=null, last=0, dirty=true;
-addEventListener('pointermove', e => { mx = e.clientX/W-.5; my = e.clientY/H-.5; if (drag !== null) { sv = (e.clientX-drag)*.006; spin += sv; drag = e.clientX; dirty = true; } }, {passive:true});
+addEventListener('pointermove', e => { if (e.pointerType === 'mouse') { mx = e.clientX/W-.5; my = e.clientY/H-.5; } if (drag !== null) { sv = (e.clientX-drag)*.006; spin += sv; drag = e.clientX; dirty = true; } }, {passive:true});
 addEventListener('pointerdown', e => { if (!e.target.closest('.copy,form,#done,header,footer,#rail')) drag = e.clientX; });
 ['pointerup','pointercancel'].forEach(n => addEventListener(n, () => drag = null));
 const ro = new ResizeObserver(() => { measure(); dirty = true; }); ro.observe(document.body);
@@ -232,7 +235,7 @@ const draw = (time, dt) => {
   /* camera */
   const v = mrg(views[i], views[i+1], u-i), tan = Math.tan(cam.fov*Math.PI/360);
   const r0 = mix(room[i][0],room[i+1][0],u-i), r1 = mix(room[i][1],room[i+1][1],u-i);
-  const dist = narrow ? Math.max(v.w/(2*tan*cam.aspect*.94), v.h/(2*tan*(r1-r0)/H)) : Math.max(v.w/(2*tan*cam.aspect*.54), v.h/(2*tan*.8));
+  const dist = narrow ? Math.max((v.nw||v.w)/(2*tan*cam.aspect*.9), v.h/(2*tan*.9*(r1-r0)/H)) :Math.max(v.w/(2*tan*cam.aspect*.54), v.h/(2*tan*.8));
   const dir = V(...v.d).normalize(), look = V(...v.l);
   cam.position.copy(look).addScaledVector(dir, dist); cam.lookAt(look);
   cam.translateX(cx*dist*.10); cam.translateY(-cy*dist*.07); cam.lookAt(look);
