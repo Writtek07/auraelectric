@@ -1,0 +1,14 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "overused-font",
+        "value": "montserrat",
+        "createdAt": "2026-12-22T08:11:03.430Z",
+        "reason": "Brand font: index.html brand-sheet comment names Montserrat as the brand face"
+      }
+    ]
+  }
+}
